@@ -361,8 +361,8 @@ footer:not(.site-footer) {
 }
 
 .brand img {
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   object-fit: contain;
   border-radius: 50%;
 }
@@ -371,6 +371,7 @@ footer:not(.site-footer) {
   display: flex;
   flex-direction: column;
   text-align: left;
+  margin-top: -4px;
 }
 
 .brand-name {
