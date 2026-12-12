@@ -1911,9 +1911,15 @@ window.onUploadBlueprintJSON = async (payload) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+
     const result = await res.json();
     if (!res.ok || !result.ok) {
-      throw new Error(result.error || "Upload failed");
+      showNotice(
+        result.error || "Upload failed. Your JSON file was downloaded locally.",
+        res.status === 429 ? "Cooldown Active" : "Upload Failed",
+        true,
+      );
+      return;
     }
 
     showNotice(
