@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FOBBITS | 3D FOB Blueprint Planner</title>
+    <link rel="stylesheet" href="public/css/style.css" />
+    <link rel="stylesheet" href="public/css/tool.css" />
+  </head>
+  <body class="main-site">
+    <div class="bg-grid"></div>
+    <div class="radar-container">
+      <div class="radar-sweep"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="javascript:" class="brand">
+          <img src="public/images/fobbits.png" alt="FOBBITS Patch" />
+          <div class="brand-text">
+            <span class="brand-name">FOBBITS</span>
+            <span class="brand-sub">WARDOGS SQUAD</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="javascript:">Doctrine</a>
+          <a href="javascript:">Squad Roles</a>
+          <a href="javascript:">FOB Ops</a>
+          <a href="tool.html" style="color: var(--gold-accent)"
+            >3D FOB Planner</a
+          >
+        </nav>
+
+        <a
+          href="https://discord.gg/ZQ5YGW9rnZ"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-cta"
+        >
+          Discord Comms
+        </a>
+      </div>
+    </header>
+
+    <main class="tool-wrapper">
+      <div class="tool-header-bar">
+        <div class="tool-title">
+          <h1>WARDOGS 3D FOB Blueprint Planner</h1>
+          <p>
+            1 Grid Tile = 1 HESCO Block unit (Max FOB Zone: 80&times;80 HESCO
+            tiles). Zoom &amp; pan smoothly across the build zone.
+          </p>
+        </div>
+
+        <div class="supply-counter">
+          <div class="supply-stat">
+            <span>Active Grid</span>
+            <strong id="gridDimLabel">20 &times; 20</strong>
+          </div>
+          <div class="supply-stat">
+            <span>Total Build Cost</span>
+            <strong id="totalSupplies">0</strong>
+          </div>
+          <div class="supply-stat">
+            <span>Supply Pallets (1,800)</span>
+            <strong id="palletCount">0.0</strong>
+          </div>
+          <div class="supply-stat">
+            <span>Structures</span>
+            <strong id="totalPieces">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <!-- Buildable Items Palette -->
+        <aside class="palette-panel">
+          <h3>1. Select Buildable Item</h3>
+          <div class="item-list" id="itemPalette"></div>
+        </aside>
+
+        <!-- Grid & 3D Viewport -->
+        <section class="editor-area">
+          <div class="controls-bar">
+            <div class="floor-tabs" id="floorTabs"></div>
+
+            <div class="action-btns">
+              <button
+                class="tool-btn"
+                id="expandGridBtn"
+                title="Expand grid by +4 tiles"
+              >
+                + Expand (+4)
+              </button>
+              <button
+                class="tool-btn"
+                id="shrinkGridBtn"
+                title="Shrink grid by -4 tiles"
+              >
+                - Shrink (-4)
+              </button>
+              <button
+                class="tool-btn"
+                id="maxGridBtn"
+                title="Set to full WARDOGS 80x80 FOB build zone"
+              >
+                Max FOB (80&times;80)
+              </button>
+              <button
+                class="tool-btn"
+                id="rotateBtn"
+                title="Rotate placement footprint (R)"
+              >
+                Rotate: <span id="rotLabel">N ↑</span>
+              </button>
+              <button class="tool-btn" id="addFloorBtn">+ Add Level</button>
+              <button class="tool-btn" id="clearFloorBtn">Clear Level</button>
+              <button class="tool-btn primary-3d" id="render3dBtn">
+                Render 3D Preview
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-panel">
+            <div class="grid-top-bar">
+              <p class="grid-hint">
+                <strong>Left-Click</strong> to place &bull;
+                <strong>Right-Click</strong> to remove &bull;
+                <strong>Scroll</strong> to zoom &bull;
+                <strong>Middle-Drag</strong> (or Space+Drag) to pan &bull;
+                <strong>R</strong> to rotate.
+              </p>
+              <div class="grid-zoom-controls">
+                <button class="tool-btn" id="gridZoomOutBtn" title="Zoom Out">
+                  -
+                </button>
+                <span class="zoom-readout" id="gridZoomLabel">100%</span>
+                <button class="tool-btn" id="gridZoomInBtn" title="Zoom In">
+                  +
+                </button>
+                <button
+                  class="tool-btn"
+                  id="gridFitBtn"
+                  title="Fit entire grid in view"
+                >
+                  Fit Grid
+                </button>
+              </div>
+            </div>
+            <canvas id="gridCanvas"></canvas>
+          </div>
+
+          <!-- Interactive 3D Preview -->
+          <div class="preview-panel" id="previewPanel">
+            <div class="preview-top">
+              <h3>3D Tactical Preview (Drag to Orbit &bull; Scroll to Zoom)</h3>
+              <div class="preview-controls">
+                <label>
+                  <input type="checkbox" id="xrayToggle" /> X-Ray Roofs/Walls
+                </label>
+                <label>
+                  Level Filter:
+                  <select id="levelFilter">
+                    <option value="all">All Levels</option>
+                  </select>
+                </label>
+                <button class="tool-btn" id="resetCamBtn">Reset Camera</button>
+              </div>
+            </div>
+            <canvas id="canvas3d"></canvas>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        &copy; 2026 FOBBITS &bull; WARDOGS SQUAD &bull; "YOUR RESPAWN IS OUR
+        MISSION"
+      </p>
+    </footer>
+
+    <script type="module" src="public/js/tool.js"></script>
+  </body>
+</html>
