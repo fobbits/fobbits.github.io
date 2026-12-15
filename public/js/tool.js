@@ -1771,23 +1771,31 @@ function openSaveBlueprintModal() {
 }
 
 async function getGlobalVersion() {
-  const sources = ["global.json", "https://githubusercontent.com"];
+  const ghRawBase = ["https://", "raw.", "githubusercontent.", "com"].join("");
+  const sources = [
+    "global.json",
+    `${ghRawBase}/fobbits/fobbits.github.io/main/global.json`,
+  ];
 
   for (const url of sources) {
     try {
       const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) continue;
       const data = await res.json();
-      if (data && data.version !== undefined && data.version !== null) {
-        const cleanVer = String(data.version).trim();
-        if (cleanVer) return cleanVer;
+      if (data && typeof data === "object") {
+        return {
+          version: data.version ? String(data.version).trim() : "1.0.0",
+          wardogs_version: data.wardogs_version
+            ? String(data.wardogs_version).trim()
+            : "",
+        };
       }
     } catch {
       // Try next source
     }
   }
 
-  return "1.0.0";
+  return { version: "1.0.0", wardogs_version: "" };
 }
 
 async function exportBlueprintJSON(meta = {}) {
