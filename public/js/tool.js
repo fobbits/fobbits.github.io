@@ -1595,15 +1595,25 @@ function capture3DPreviewWebp() {
   resize3DCanvas();
   draw3DScene();
 
-  // Render an explicit frame and export as WebP
+  // Render an explicit frame
   renderer3D.render(scene3D, camera3D);
-  const dataUrl = canvas3D.toDataURL("image/webp", 0.85);
+
+  // Composite onto an offscreen canvas with the #0f120d background from blueprints.html
+  const offscreen = document.createElement("canvas");
+  offscreen.width = canvas3D.width;
+  offscreen.height = canvas3D.height;
+  const ctx = offscreen.getContext("2d");
+
+  ctx.fillStyle = "#0f120d";
+  ctx.fillRect(0, 0, offscreen.width, offscreen.height);
+  ctx.drawImage(canvas3D, 0, 0);
+
+  const dataUrl = offscreen.toDataURL("image/webp", 0.85);
 
   if (wasHidden) {
     panel.classList.remove("visible");
   }
 
-  // Fallback check: Safari/older browsers return image/png if WebP encoding isn't supported
   return dataUrl.startsWith("data:image/webp") ? dataUrl : null;
 }
 
