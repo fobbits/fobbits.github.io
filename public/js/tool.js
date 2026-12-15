@@ -1235,6 +1235,7 @@ function init3DEngine() {
     canvas: canvas3D,
     antialias: true,
     alpha: true,
+    preserveDrawingBuffer: true,
   });
   renderer3D.setPixelRatio(window.devicePixelRatio);
 
@@ -1578,11 +1579,34 @@ function draw3DScene() {
   renderer3D.render(scene3D, camera3D);
 }
 // ==========================================================================
-// SAVE & LOAD BLUEPRINT JSON
-// ==========================================================================
-// ==========================================================================
 // SAVE & LOAD BLUEPRINT JSON (WITH AUTHOR & WEBSITE MODAL)
 // ==========================================================================
+function capture3DPreviewWebp() {
+  const panel = document.getElementById("previewPanel");
+  const wasHidden = !panel.classList.contains("visible");
+
+  // Ensure the 3D scene is rendered at least once (even if the user didn't open the 3D preview yet)
+  if (wasHidden) {
+    panel.classList.add("visible");
+    camDist = Math.max(12, gridSize * 1.15);
+    panTarget3D = { x: 0, y: 0.8, z: 0 };
+  }
+
+  resize3DCanvas();
+  draw3DScene();
+
+  // Render an explicit frame and export as WebP
+  renderer3D.render(scene3D, camera3D);
+  const dataUrl = canvas3D.toDataURL("image/webp", 0.85);
+
+  if (wasHidden) {
+    panel.classList.remove("visible");
+  }
+
+  // Fallback check: Safari/older browsers return image/png if WebP encoding isn't supported
+  return dataUrl.startsWith("data:image/webp") ? dataUrl : null;
+}
+
 function openSaveBlueprintModal() {
   let modal = document.getElementById("saveBlueprintModal");
   if (!modal) {
@@ -1694,10 +1718,11 @@ function openSaveBlueprintModal() {
       localStorage.setItem("fobbits_bp_website", website);
 
       closeModal();
+      const previewWebp = shouldUpload ? capture3DPreviewWebp() : null;
       const payload = exportBlueprintJSON({ name, author, website });
 
       if (shouldUpload && typeof window.onUploadBlueprintJSON === "function") {
-        window.onUploadBlueprintJSON(payload);
+        window.onUploadBlueprintJSON(payload, previewWebp);
       }
     };
 
@@ -1895,7 +1920,7 @@ function initBlueprintIO() {
   };
 }
 
-window.onUploadBlueprintJSON = async (payload) => {
+window.onUploadBlueprintJSON = async (payload, previewWebp = null) => {
   const UPLOAD_ENDPOINT =
     "https://fobbits.apps.bot-hosting.cloud/api/upload-blueprint";
 
@@ -1909,9 +1934,8 @@ window.onUploadBlueprintJSON = async (payload) => {
     const res = await fetch(UPLOAD_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({ ...payload, previewWebp }),
     });
-
     const result = await res.json();
     if (!res.ok || !result.ok) {
       showNotice(
