@@ -95,13 +95,7 @@ function updateSummaryStats(filteredList) {
   document.getElementById("statAvgCost").textContent = avgCost.toLocaleString();
 }
 
-async function fetchJsonWithFallback(localPath, remoteUrl) {
-  try {
-    const localRes = await fetch(localPath);
-    if (localRes.ok) return await localRes.json();
-  } catch {
-    // Fallback to raw GitHub URL
-  }
+async function fetchJsonWithFallback(remoteUrl) {
   const remoteRes = await fetch(remoteUrl);
   if (remoteRes.ok) return await remoteRes.json();
   return {};
@@ -142,7 +136,7 @@ async function loadBlueprintsFromGitHub() {
         try {
           const localJson = `blueprints/${jf.name}`;
           const remoteJson = `${GH_RAW}/${GITHUB_REPO}/${GITHUB_BRANCH}/blueprints/${jf.name}`;
-          const data = await fetchJsonWithFallback(localJson, remoteJson);
+          const data = await fetchJsonWithFallback(remoteJson);
 
           const baseName = jf.name.replace(/\.json$/i, "");
           const webpName = `${baseName}.webp`;
@@ -184,7 +178,9 @@ async function loadBlueprintsFromGitHub() {
             fileName: jf.name,
             jsonUrl: localJson,
             remoteJsonUrl: remoteJson,
-            webpUrl: hasWebp ? `blueprints/${webpName}` : null,
+            webpUrl: hasWebp
+              ? `${GH_RAW}/${GITHUB_REPO}/${GITHUB_BRANCH}/blueprints/${webpName}`
+              : null,
             remoteWebpUrl: hasWebp
               ? `${GH_RAW}/${GITHUB_REPO}/${GITHUB_BRANCH}/blueprints/${webpName}`
               : null,
