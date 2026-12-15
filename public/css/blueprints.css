@@ -318,3 +318,42 @@
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* Version & Patch Badges on Blueprint Cards */
+.bp-version-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 68px; /* Leaves clean breathing room before the 20x20 badge on the right */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.bp-ver-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(15, 18, 13, 0.9);
+  border: 1px solid rgba(99, 112, 82, 0.65);
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.bp-ver-tag.wardogs {
+  background: rgba(15, 18, 13, 0.9);
+  border-color: var(--gold-accent);
+  color: var(--gold-accent);
+}
+
+.bp-ver-tag.outdated {
+  background: rgba(38, 14, 14, 0.92);
+  border-color: #e05252;
+  color: #ff8a8a;
+  cursor: help;
+}

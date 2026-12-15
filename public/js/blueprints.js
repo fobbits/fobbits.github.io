@@ -10,7 +10,7 @@ import { BUILD_ITEMS } from "./items.js";
 const GITHUB_REPO = "fobbits/blueprints";
 const GITHUB_BRANCH = "main";
 const PLANNER_PAGE = "tool.html";
-const ITEMS_PER_PAGE = 1;
+const ITEMS_PER_PAGE = 2;
 let currentPage = 1;
 
 const GH_API = ["https://", "api.", "github.", "com"].join("");
@@ -20,6 +20,48 @@ const ITEM_COST_MAP = new Map(
 );
 
 let allBlueprints = [];
+let liveGlobalMeta = { version: "", wardogs_version: "" };
+
+async function loadGlobalVersionMeta() {
+  const sources = [
+    "global.json",
+    `${GH_RAW}/${GITHUB_REPO}/${GITHUB_BRANCH}/global.json`,
+  ];
+
+  for (const url of sources) {
+    try {
+      const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data && typeof data === "object") {
+        liveGlobalMeta = {
+          version:
+            data.version !== undefined ? String(data.version).trim() : "",
+          wardogs_version:
+            data.wardogs_version !== undefined
+              ? String(data.wardogs_version).trim()
+              : "",
+        };
+        break;
+      }
+    } catch {
+      // Try next source
+    }
+  }
+
+  const plannerVerEl = document.getElementById("statPlannerVer");
+  const wardogsVerEl = document.getElementById("statWardogsVer");
+  if (plannerVerEl) {
+    plannerVerEl.textContent = liveGlobalMeta.version
+      ? `v${liveGlobalMeta.version}`
+      : "—";
+  }
+  if (wardogsVerEl) {
+    wardogsVerEl.textContent = liveGlobalMeta.wardogs_version
+      ? `v${liveGlobalMeta.wardogs_version}`
+      : "—";
+  }
+}
 
 function escapeHtml(str) {
   return String(str || "")
@@ -42,8 +84,6 @@ function formatDate(isoStr) {
 
 function updateSummaryStats(filteredList) {
   document.getElementById("statTotalPlans").textContent = allBlueprints.length;
-  document.getElementById("statFilteredPlans").textContent =
-    filteredList.length;
 
   const avgCost =
     allBlueprints.length > 0
@@ -53,11 +93,6 @@ function updateSummaryStats(filteredList) {
         )
       : 0;
   document.getElementById("statAvgCost").textContent = avgCost.toLocaleString();
-
-  const uniqueBuilders = new Set(
-    allBlueprints.map((bp) => (bp.author || "Anonymous").toLowerCase()),
-  );
-  document.getElementById("statBuilders").textContent = uniqueBuilders.size;
 }
 
 async function fetchJsonWithFallback(localPath, remoteUrl) {
@@ -134,6 +169,17 @@ async function loadBlueprintsFromGitHub() {
             });
           }
 
+          const rawVer =
+            data.version && typeof data.version === "object"
+              ? data.version.version
+              : data.version;
+          const rawWardogsVer =
+            data.wardogs_version !== undefined && data.wardogs_version !== null
+              ? data.wardogs_version
+              : data.version && typeof data.version === "object"
+                ? data.version.wardogs_version
+                : "";
+
           return {
             fileName: jf.name,
             jsonUrl: localJson,
@@ -145,6 +191,14 @@ async function loadBlueprintsFromGitHub() {
             name: data.name || baseName,
             author: data.author || "Anonymous",
             website: data.website || "",
+            version:
+              rawVer !== undefined && rawVer !== null
+                ? String(rawVer).trim()
+                : "",
+            wardogsVersion:
+              rawWardogsVer !== undefined && rawWardogsVer !== null
+                ? String(rawWardogsVer).trim()
+                : "",
             gridSize: data.gridSize || 20,
             levels: Array.isArray(data.floors) ? data.floors.length : 1,
             pieceCount,
@@ -233,7 +287,13 @@ function renderPagination(totalItems, totalPages) {
     };
   });
 }
-
+function getMajorMinor(verStr) {
+  const parts = String(verStr || "")
+    .trim()
+    .split(".");
+  if (parts.length < 2) return String(verStr || "").trim();
+  return `${parts[0]}.${parts[1]}`;
+}
 function renderCards() {
   const gridEl = document.getElementById("blueprintGrid");
   const query = document
@@ -294,11 +354,30 @@ function renderCards() {
 
       const openUrl = `${PLANNER_PAGE}?blueprint=${encodeURIComponent(bp.jsonUrl)}`;
 
+      const isOutdatedWardogs =
+        liveGlobalMeta.wardogs_version &&
+        bp.wardogsVersion &&
+        bp.wardogsVersion !== liveGlobalMeta.wardogs_version;
+
+      const isOutdatedPlanner =
+        liveGlobalMeta.version &&
+        bp.version &&
+        getMajorMinor(bp.version) !== getMajorMinor(liveGlobalMeta.version);
+
+      const versionBadgesHtml =
+        bp.version || bp.wardogsVersion
+          ? `<div class="bp-version-badges">
+              ${bp.wardogsVersion ? `<span class="bp-ver-tag ${isOutdatedWardogs ? "outdated" : "wardogs"}"${isOutdatedWardogs ? ' title="Built on older Wardogs version, stats and configurations might be incorrect."' : ""}>WARDOGS v${escapeHtml(bp.wardogsVersion)}</span>` : ""}
+              ${isOutdatedPlanner ? `<span class="bp-ver-tag outdated" title="Built on an older Planner version (v${escapeHtml(bp.version)})">Outdated</span>` : ""}
+            </div>`
+          : "";
+
       return `
         <article class="bp-card">
           <div class="bp-thumb ${bp.webpUrl ? "" : "no-zoom"}" data-webp="${escapeHtml(bp.webpUrl || "")}" data-fallback="${escapeHtml(bp.remoteWebpUrl || "")}" data-title="${escapeHtml(bp.name)}">
             ${thumbHtml}
             <span class="bp-grid-badge">${bp.gridSize}&times;${bp.gridSize}</span>
+            ${versionBadgesHtml}
           </div>
           <div class="bp-body">
             <h2 class="bp-title">${escapeHtml(bp.name)}</h2>
@@ -370,4 +449,5 @@ document.getElementById("sortSelect").addEventListener("change", () => {
   currentPage = 1;
   renderCards();
 });
+await loadGlobalVersionMeta();
 loadBlueprintsFromGitHub();

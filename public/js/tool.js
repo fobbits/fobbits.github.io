@@ -2015,12 +2015,18 @@ window.onUploadBlueprintJSON = async (payload, previewWebp = null) => {
 
 async function loadBlueprintFromUrlParam() {
   const params = new URLSearchParams(window.location.search);
-  const bpUrl = params.get("blueprint");
-  if (!bpUrl || !/^blueprints\/[a-z0-9._-]+\.json$/i.test(bpUrl)) return;
+  const bpParam = params.get("blueprint");
+  // Strictly allow only safe filenames inside blueprints/ (e.g. "blueprints/fobbits-blueprint-...json")
+  if (!bpParam || !/^blueprints\/[a-z0-9._-]+\.json$/i.test(bpParam)) return;
+
+  const ghRawBase = ["https://", "raw.", "githubusercontent.", "com"].join("");
+  const remoteUrl = `${ghRawBase}/fobbits/blueprints/main/${bpParam}`;
 
   try {
-    const res = await fetch(bpUrl);
-    if (!res.ok) throw new Error("Blueprint not found");
+    const res = await fetch(`${remoteUrl}?t=${Date.now()}`, {
+      cache: "no-store",
+    });
+    if (!res.ok) throw new Error(`Blueprint not found (${res.status})`);
     const blob = await res.blob();
     importBlueprintJSON(blob);
   } catch (err) {
