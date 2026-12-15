@@ -1,0 +1,59 @@
+name: Sync WARDOGS Version
+
+on:
+  schedule:
+    - cron: "0 * * * *" # Runs every hour
+  workflow_dispatch: # Lets you trigger manually in the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch latest Steam build ID for WARDOGS
+        id: steam
+        run: |
+          APP_ID="1867240"
+          sudo dpkg --add-architecture i386
+          sudo apt-get update -qq
+          echo steam steam/question select "I AGREE" | sudo debconf-set-selections
+          echo steam steam/license note '' | sudo debconf-set-selections
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq steamcmd > /dev/null
+
+          INFO=$(steamcmd +login anonymous +app_info_update 1 +app_info_print "$APP_ID" +quit 2>/dev/null)
+          BUILD_ID=$(echo "$INFO" | grep -A 6 '"public"' | grep '"buildid"' | head -n 1 | sed -E 's/[^0-9]//g')
+
+          if [ -z "$BUILD_ID" ]; then
+            echo "Could not parse buildid for App ID $APP_ID"
+            exit 1
+          fi
+
+          echo "buildid=$BUILD_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Update only wardogs_version in global.json
+        env:
+          NEXT_BUILD: ${{ steps.steam.outputs.buildid }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = "global.json";
+            const current = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, "utf8")) : {};
+            const nextBuild = process.env.NEXT_BUILD;
+
+            if (current.wardogs_version !== nextBuild) {
+              current.wardogs_version = nextBuild;
+              fs.writeFileSync(path, JSON.stringify(current, null, 2) + "\n");
+            }
+          '
+
+      - name: Commit updated global.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add global.json
+          git diff --staged --quiet || git commit -m "Update wardogs_version to ${{ steps.steam.outputs.buildid }}"
+          git push
