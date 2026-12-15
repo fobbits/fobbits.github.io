@@ -14,40 +14,57 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch latest Steam build ID for WARDOGS
+      - name: Fetch latest WARDOGS patch version (e.g. 0.3) from Steam News
         id: steam
-        run: |
-          APP_ID="1867240"
-          sudo dpkg --add-architecture i386
-          sudo apt-get update -qq
-          echo steam steam/question select "I AGREE" | sudo debconf-set-selections
-          echo steam steam/license note '' | sudo debconf-set-selections
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq steamcmd > /dev/null
-
-          INFO=$(steamcmd +login anonymous +app_info_update 1 +app_info_print "$APP_ID" +quit 2>/dev/null)
-          BUILD_ID=$(echo "$INFO" | grep -A 6 '"public"' | grep '"buildid"' | head -n 1 | sed -E 's/[^0-9]//g')
-
-          if [ -z "$BUILD_ID" ]; then
-            echo "Could not parse buildid for App ID $APP_ID"
-            exit 1
-          fi
-
-          echo "buildid=$BUILD_ID" >> "$GITHUB_OUTPUT"
-
-      - name: Update only wardogs_version in global.json
         env:
-          NEXT_BUILD: ${{ steps.steam.outputs.buildid }}
+          APP_ID: "1867240"
         run: |
           node -e '
-            const fs = require("fs");
-            const path = "global.json";
-            const current = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path, "utf8")) : {};
-            const nextBuild = process.env.NEXT_BUILD;
+            async function run() {
+              const appId = process.env.APP_ID;
+              const host = ["api", "steampowered", "com"].join(".");
+              const url = `https://${host}/ISteamNews/GetNewsForApp/v2/?appid=${appId}&count=15&feeds=steam_community_announcements`;
 
-            if (current.wardogs_version !== nextBuild) {
-              current.wardogs_version = nextBuild;
-              fs.writeFileSync(path, JSON.stringify(current, null, 2) + "\n");
+              const res = await fetch(url);
+              if (!res.ok) throw new Error(`Steam News API failed: ${res.status}`);
+              const data = await res.json();
+              const items = data?.appnews?.newsitems || [];
+
+              let detectedVersion = "";
+              for (const item of items) {
+                const title = item.title || "";
+                // Match version numbers like "0.3", "v0.3", "0.3.1", "Update 0.3"
+                const match = title.match(/\bv?(\d+\.\d+(?:\.\d+)?)\b/i);
+                if (match) {
+                  detectedVersion = match[1];
+                  console.log(`Matched version ${detectedVersion} from announcement: "${title}"`);
+                  break;
+                }
+              }
+
+              if (!detectedVersion) {
+                console.log("No semantic version number found in recent patch titles.");
+                process.exit(0);
+              }
+
+              const fs = require("fs");
+              const filePath = "global.json";
+              const current = fs.existsSync(filePath)
+                ? JSON.parse(fs.readFileSync(filePath, "utf8"))
+                : {};
+
+              if (current.wardogs_version !== detectedVersion) {
+                current.wardogs_version = detectedVersion;
+                fs.writeFileSync(filePath, JSON.stringify(current, null, 2) + "\n");
+                console.log(`Updated wardogs_version to ${detectedVersion}`);
+              } else {
+                console.log(`wardogs_version is already ${detectedVersion}`);
+              }
             }
+            run().catch((err) => {
+              console.error(err);
+              process.exit(1);
+            });
           '
 
       - name: Commit updated global.json
@@ -55,5 +72,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add global.json
-          git diff --staged --quiet || git commit -m "Update wardogs_version to ${{ steps.steam.outputs.buildid }}"
+          git diff --staged --quiet || git commit -m "Update wardogs_version"
           git push
