@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FOBBITS | Community FOB Blueprints</title>
+    <link rel="icon" type="image/png" href="public/images/fobbits.png" />
+    <link rel="stylesheet" href="public/css/style.css" />
+    <link rel="stylesheet" href="public/css/tool.css" />
+    <link rel="stylesheet" href="public/css/blueprints.css" />
+  </head>
+  <body class="main-site">
+    <div class="bg-grid"></div>
+    <div class="radar-container"><div class="radar-sweep"></div></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <img src="public/images/fobbits.png" alt="FOBBITS Patch" />
+          <div class="brand-text">
+            <span class="brand-name">FOBBITS</span>
+            <span class="brand-sub">WARDOGS SQUAD</span>
+          </div>
+        </a>
+        <nav class="main-nav">
+          <a href="main.html#doctrine">Doctrine</a>
+          <a href="main.html#roles">Squad Roles</a>
+          <a href="main.html#fob-ops">FOB Ops</a>
+          <a href="tool.html">3D FOB Planner</a>
+          <a href="blueprints.html" style="color: var(--gold-accent)"
+            >Blueprints</a
+          >
+        </nav>
+        <a
+          href="https://discord.gg"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-cta"
+          >Discord Comms</a
+        >
+      </div>
+    </header>
+
+    <main class="tool-wrapper">
+      <div class="tool-header-bar">
+        <div class="tool-title">
+          <h1>WARDOGS Community FOB Blueprints</h1>
+          <p>
+            Browse verified community FOB layouts, inspect 3D tactical previews,
+            or load any blueprint directly into the 3D FOB Planner.
+          </p>
+        </div>
+
+        <div class="supply-counter">
+          <div class="supply-stat">
+            <span>Published Plans</span>
+            <strong id="statTotalPlans">0</strong>
+          </div>
+          <div class="supply-stat">
+            <span>Showing</span>
+            <strong id="statFilteredPlans">0</strong>
+          </div>
+          <div class="supply-stat">
+            <span>Avg Supply Cost</span>
+            <strong id="statAvgCost">0</strong>
+          </div>
+          <div class="supply-stat">
+            <span>Builders</span>
+            <strong id="statBuilders">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar blueprints-controls">
+        <div class="bp-filter-row">
+          <input
+            type="search"
+            id="searchInput"
+            class="bp-search-input"
+            placeholder="Search by blueprint name or author..."
+          />
+          <select id="sizeFilter" class="bp-select">
+            <option value="all">All Grid Sizes</option>
+            <option value="small">Small (&le; 24&times;24)</option>
+            <option value="medium">
+              Medium (28&times;28 &ndash; 48&times;48)
+            </option>
+            <option value="large">Large (&gt; 48&times;48)</option>
+          </select>
+          <select id="sortSelect" class="bp-select">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="cost-desc">Highest Supply Cost</option>
+            <option value="cost-asc">Lowest Supply Cost</option>
+            <option value="name">Name (A&ndash;Z)</option>
+          </select>
+        </div>
+
+        <div class="action-btns">
+          <a
+            href="tool.html"
+            class="tool-btn primary-3d"
+            style="text-decoration: none"
+            >+ Build &amp; Publish FOB</a
+          >
+        </div>
+      </div>
+
+      <div id="statusBanner" class="bp-status-banner">
+        Fetching community blueprints from GitHub...
+      </div>
+
+      <div id="blueprintGrid" class="blueprint-grid hidden"></div>
+
+      <div id="paginationBar" class="bp-pagination hidden"></div>
+    </main>
+
+    <!-- Full-size 3D WebP Preview Lightbox -->
+    <div
+      id="previewLightbox"
+      class="bp-lightbox hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="bp-lightbox-content">
+        <div class="bp-lightbox-header">
+          <h3 id="lightboxTitle">3D Tactical Preview</h3>
+          <button
+            type="button"
+            id="closeLightboxBtn"
+            class="bp-lightbox-close"
+            aria-label="Close"
+          >
+            &times;
+          </button>
+        </div>
+        <img id="lightboxImg" src="" alt="Full 3D FOB Preview" />
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      &copy; 2026 FOBBITS &bull; WARDOGS SQUAD &bull; &ldquo;YOUR RESPAWN IS OUR
+      MISSION&rdquo;
+    </footer>
+
+    <script type="module" src="public/js/blueprints.js"></script>
+  </body>
+</html>

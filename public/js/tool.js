@@ -1630,7 +1630,7 @@ function openSaveBlueprintModal() {
         border: 1px solid #4e5c42;
         border-radius: 10px;
         width: 100%;
-        max-width: 412px;
+        max-width: 440px;
         padding: 20px;
         box-shadow: 0 18px 42px rgba(0,0,0,0.65);
         color: #e7ece2;
@@ -1647,10 +1647,11 @@ function openSaveBlueprintModal() {
 
         <form id="saveBlueprintForm" style="display:flex; flex-direction:column; gap:12px;">
           <label style="display:flex; flex-direction:column; gap:5px; font-size:12px; color:#b8c4ae; font-weight:600;">
-            Blueprint Name (Optional)
+            <span>Blueprint Name <span style="color:#e05252;">*</span></span>
             <input
               type="text"
               id="bpNameInput"
+              required
               placeholder="e.g. Firebase Bastion"
               style="
                 background:#11150f; border:1px solid #3f4b35; border-radius:6px;
@@ -1709,8 +1710,22 @@ function openSaveBlueprintModal() {
       modal.style.display = "none";
     };
 
-    const handleSave = (shouldUpload) => {
-      const name = document.getElementById("bpNameInput").value.trim();
+    const handleSave = async (shouldUpload) => {
+      const nameInput = document.getElementById("bpNameInput");
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        nameInput.style.borderColor = "#e05252";
+        nameInput.focus();
+        showNotice(
+          "Please enter a Blueprint Name before exporting.",
+          "Name Required",
+          true,
+        );
+        return;
+      }
+      nameInput.style.borderColor = "#3f4b35";
+
       const author = document.getElementById("bpAuthorInput").value.trim();
       const website = document.getElementById("bpWebsiteInput").value.trim();
 
@@ -1719,7 +1734,7 @@ function openSaveBlueprintModal() {
 
       closeModal();
       const previewWebp = shouldUpload ? capture3DPreviewWebp() : null;
-      const payload = exportBlueprintJSON({ name, author, website });
+      const payload = await exportBlueprintJSON({ name, author, website });
 
       if (shouldUpload && typeof window.onUploadBlueprintJSON === "function") {
         window.onUploadBlueprintJSON(payload, previewWebp);
@@ -1742,19 +1757,44 @@ function openSaveBlueprintModal() {
     };
   }
 
-  document.getElementById("bpNameInput").value = "";
+  const nameInput = document.getElementById("bpNameInput");
+  nameInput.value = "";
+  nameInput.style.borderColor = "#3f4b35";
+
   document.getElementById("bpAuthorInput").value =
     localStorage.getItem("fobbits_bp_author") || "";
   document.getElementById("bpWebsiteInput").value =
     localStorage.getItem("fobbits_bp_website") || "";
 
   modal.style.display = "flex";
-  document.getElementById("bpNameInput").focus();
+  nameInput.focus();
 }
 
-function exportBlueprintJSON(meta = {}) {
+async function getGlobalVersion() {
+  const sources = ["global.json", "https://githubusercontent.com"];
+
+  for (const url of sources) {
+    try {
+      const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data && data.version !== undefined && data.version !== null) {
+        const cleanVer = String(data.version).trim();
+        if (cleanVer) return cleanVer;
+      }
+    } catch {
+      // Try next source
+    }
+  }
+
+  return "1.0.0";
+}
+
+async function exportBlueprintJSON(meta = {}) {
+  const appVersion = await getGlobalVersion();
+
   const payload = {
-    version: "1.0",
+    version: appVersion,
     app: "FOBBITS FOB Blueprint Planner",
     name: meta.name || "",
     author: meta.author || "",
@@ -1785,7 +1825,11 @@ function exportBlueprintJSON(meta = {}) {
   URL.revokeObjectURL(url);
 
   const label = meta.name ? `"${meta.name}"` : "Blueprint";
-  showNotice(`${label} exported as JSON file.`, "Plan Saved", false);
+  showNotice(
+    `${label} (v${appVersion}) exported as JSON file.`,
+    "Plan Saved",
+    false,
+  );
   return payload;
 }
 
@@ -1947,7 +1991,7 @@ window.onUploadBlueprintJSON = async (payload, previewWebp = null) => {
     }
 
     showNotice(
-      "Blueprint uploaded and submitted for review!",
+      "Blueprint uploaded and shared with the community!",
       "Published",
       false,
     );
@@ -1961,8 +2005,28 @@ window.onUploadBlueprintJSON = async (payload, previewWebp = null) => {
   }
 };
 
+async function loadBlueprintFromUrlParam() {
+  const params = new URLSearchParams(window.location.search);
+  const bpUrl = params.get("blueprint");
+  if (!bpUrl || !/^blueprints\/[a-z0-9._-]+\.json$/i.test(bpUrl)) return;
+
+  try {
+    const res = await fetch(bpUrl);
+    if (!res.ok) throw new Error("Blueprint not found");
+    const blob = await res.blob();
+    importBlueprintJSON(blob);
+  } catch (err) {
+    showNotice(
+      "Could not load selected community blueprint.",
+      "Load Failed",
+      true,
+    );
+  }
+}
+
 // Boot
 initBlueprintIO();
 renderPalette();
 renderFloorTabs();
 fitGridToCanvas();
+loadBlueprintFromUrlParam();
