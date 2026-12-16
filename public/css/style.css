@@ -904,7 +904,7 @@ footer:not(.site-footer) {
 }
 
 .check-num {
-  font-size: 0.75rem;
+  font-size: 1.3rem;
   font-weight: 800;
   color: #141811;
   background: var(--gold-accent);
