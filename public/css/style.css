@@ -409,7 +409,8 @@ footer:not(.site-footer) {
   transition: color 0.2s ease;
 }
 
-.main-nav a:hover {
+.main-nav a:hover,
+.main-nav a.active {
   color: var(--gold-accent);
 }
 
