@@ -6,66 +6,505 @@
     <title>FOBBITS // YOUR RESPAWN IS OUR MISSION</title>
     <link rel="stylesheet" href="public/css/style.css" />
   </head>
-  <body>
+  <body class="main-site">
+    <!-- Animated Tactical Background -->
     <div class="bg-grid"></div>
     <div class="radar-container">
       <div class="radar-sweep"></div>
     </div>
-    <div class="particles">
-      <div class="particle"></div>
-      <div class="particle"></div>
-      <div class="particle"></div>
-      <div class="particle"></div>
-      <div class="particle"></div>
-      <div class="particle"></div>
-    </div>
 
-    <main class="container">
-      <div class="logo-wrapper">
-        <img src="public/images/fobbits.png" alt="FOBBITS Wardog Squad Patch" />
-      </div>
+    <!-- Sticky Navigation Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="brand">
+          <img src="public/images/fobbits.png" alt="FOBBITS Patch" />
+          <div class="brand-text">
+            <span class="brand-name">FOBBITS</span>
+            <span class="brand-sub">WARDOGS PLATOON</span>
+          </div>
+        </a>
 
-      <div>
-        <span class="badge">
-          <span class="status-dot"></span>
-          Wardogs Squad
-        </span>
-      </div>
+        <nav class="main-nav">
+          <a href="/#doctrine" style="color: var(--gold-accent)">Doctrine</a>
+          <a href="/#roles">Platoon Roles</a>
+          <a href="blueprints.html">Blueprints</a>
+          <a href="tool.html">3D FOB Planner</a>
+        </nav>
 
-      <div class="status-box">
-        <div class="status-header">
-          <h2>FOB Under Construction</h2>
-          <span class="progress-tag">BUILDING BASE</span>
-        </div>
-        <p>
-          Our official squad website is currently being fortified. In the
-          meantime, rally up with the rest of the squad and drop into our
-          Discord server.
-        </p>
-        <div class="progress-bar">
-          <div class="progress-fill"></div>
-        </div>
-      </div>
-
-      <a
-        href="https://discord.gg/ZQ5YGW9rnZ"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="discord-btn"
-      >
-        <svg
-          class="discord-icon"
-          viewBox="0 0 127.14 96.36"
-          xmlns="http://w3.org"
+        <a
+          href="https://discord.gg/ZQ5YGW9rnZ"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="header-cta"
         >
-          <path
-            d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"
-          />
-        </svg>
-        Join Our Discord
-      </a>
+          Discord Comms
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <span class="badge">
+            <span class="status-dot"></span>
+            100-Player Tactical All-Out Warfare
+          </span>
+          <h1>HOLD THE ZONE.<br />FORTIFY THE LINE.</h1>
+          <p class="hero-desc">
+            Welcome to <strong>FOBBITS</strong> a dedicated logistics,
+            base-building, and hot zone ghosts in <em>WARDOGS</em>. While three
+            teams clash for the 2x2 km Control Zone, we make sure our side never
+            runs out of spawns, ammo, or supplies.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="https://discord.gg"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="discord-btn"
+            >
+              <svg
+                class="discord-icon"
+                viewBox="0 0 127.14 96.36"
+                xmlns="http://w3.org"
+              >
+                <path
+                  d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"
+                />
+              </svg>
+              Join Platoon Discord
+            </a>
+            <a href="#roles" class="secondary-btn">Explore Platoon Roles</a>
+          </div>
+        </div>
+
+        <div class="hero-emblem">
+          <img src="public/images/fobbits.png" alt="FOBBITS Official Patch" />
+        </div>
+      </section>
+
+      <!-- Key Battlefield Stats -->
+      <section id="about" class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-num">256 km²</span>
+          <span class="stat-label">Eastern European AO</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3 Teams</span>
+          <span class="stat-label">100-Player Warfare</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">2x2 km</span>
+          <span class="stat-label">Dynamic Control Zone</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">2X Cash</span>
+          <span class="stat-label">Shifting Hot Zone</span>
+        </div>
+      </section>
+
+      <section class="doctrine-section" id="doctrine">
+        <div class="section-header">
+          <span class="section-tag">// DOCTRINE</span>
+          <h2>PLATOON &amp; FOB WARFARE</h2>
+          <p class="section-lead">
+            We don’t carry the name <strong>FOBBITS</strong> just to hide behind
+            sandbags. We build fortified forward anchor points that control the
+            flow of battle, starve reckless hotzone chasers, and turn enemy
+            pushes into lethal ambushes.
+          </p>
+        </div>
+
+        <!-- PART 1: COMMAND & UNIT HIERARCHY VISUAL -->
+        <div class="doctrine-block">
+          <div class="block-label">
+            <span class="badge-code">ORG // 01</span>
+            <h3>Command &amp; Unit Structure (37 PAX Platoon)</h3>
+          </div>
+          <p class="doctrine-intro">
+            Every WARDOGS deployment scales cleanly from a two-man buddy team up
+            to a full 37-player platoon. Strict unit scaling ensures clear
+            comms, unbroken crossfire, and zero wasted manpower during
+            high-tempo FOB construction and defense.
+          </p>
+
+          <div class="hierarchy-grid">
+            <!-- 2 PAX -->
+            <article class="org-card">
+              <div class="org-top">
+                <span class="org-pax">2 PAX</span>
+                <span class="org-tier">OR-1 to OR-3</span>
+              </div>
+              <h4>Buddy pair</h4>
+              <div class="org-visual" aria-label="2 PAX Buddy Pair">
+                <span class="pax-dot"></span>
+                <span class="pax-link"></span>
+                <span class="pax-dot"></span>
+              </div>
+              <p>
+                The foundational combat unit. One handles construction,
+                spotting, or vehicle support while the other pulls security,
+                keeping both alive through contested zones.
+              </p>
+            </article>
+
+            <!-- 4 PAX -->
+            <article class="org-card">
+              <div class="org-top">
+                <span class="org-pax">4 PAX</span>
+                <span class="org-tier">OR-4</span>
+              </div>
+              <h4>Fireteam</h4>
+              <div class="org-visual" aria-label="4 PAX Fireteam">
+                <div class="pax-cluster">
+                  <span class="pax-dot ftl"></span><span class="pax-dot"></span>
+                </div>
+                <span class="pax-divider">+</span>
+                <div class="pax-cluster">
+                  <span class="pax-dot"></span><span class="pax-dot"></span>
+                </div>
+              </div>
+              <p>
+                Two paired buddy teams operating as a single maneuver element.
+                Capable of holding an entire compound flank, crewing heavy
+                armor, or leapfrogging under fire.
+              </p>
+            </article>
+
+            <!-- 9 PAX -->
+            <article class="org-card highlight-card">
+              <div class="org-top">
+                <span class="org-pax">9 PAX</span>
+                <span class="org-tier">OR-5 to OR-9</span>
+              </div>
+              <h4>Squad</h4>
+              <div class="org-visual" aria-label="9 PAX Squad">
+                <span class="pax-dot lead" title="Squad Leader"></span>
+                <span class="pax-divider">→</span>
+                <div class="pax-cluster">
+                  <span class="pax-dot"></span><span class="pax-dot"></span
+                  ><span class="pax-dot"></span><span class="pax-dot"></span>
+                </div>
+                <span class="pax-divider">+</span>
+                <div class="pax-cluster">
+                  <span class="pax-dot"></span><span class="pax-dot"></span
+                  ><span class="pax-dot"></span><span class="pax-dot"></span>
+                </div>
+              </div>
+              <p>
+                <strong>2 Fireteams (8 PAX) + 1 Squad Leader.</strong> One full
+                squad deploys four buddy pairs, allowing simultaneous 360-degree
+                sector coverage of a newly dropped FOB.
+              </p>
+            </article>
+
+            <!-- 37 PAX -->
+            <article class="org-card">
+              <div class="org-top">
+                <span class="org-pax">37 PAX</span>
+                <span class="org-tier">OF-1 to OF-2</span>
+              </div>
+              <h4>Platoon</h4>
+              <div class="org-visual" aria-label="37 PAX Platoon">
+                <span class="pax-dot cmd" title="Platoon / Team Leader"></span>
+                <span class="pax-divider">→</span>
+                <span class="pax-squad-pill">SQD 1</span>
+                <span class="pax-squad-pill">SQD 2</span>
+                <span class="pax-squad-pill">SQD 3</span>
+                <span class="pax-squad-pill">SQD 4</span>
+              </div>
+              <p>
+                <strong>4 Full Squads (36 PAX) + 1 Team Leader.</strong>
+                Coordinates frontline infantry, mechanized armor, air support,
+                and logistics across the entire theater. Full go!
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- PART 2: GAMEPLAY PHILOSOPHY & 4-SECTOR FOB EXECUTION -->
+        <div class="doctrine-split">
+          <!-- Left Column: Tactical Philosophy -->
+          <div class="doctrine-prose-card">
+            <div class="block-label">
+              <span class="badge-code">TAC // 02</span>
+              <h3>Why We Build: Controlling the Hotzone</h3>
+            </div>
+            <p>
+              Matches are won through logistics, spawn security, and map
+              control, not reckless lone-wolfing. Investing early energy into a
+              fortified FOB guarantees your team a protected, reliable spawn
+              point right behind the frontline.
+            </p>
+            <p>
+              Equally vital are our <strong>Drill Rigs</strong>. Placing drills
+              inside a hardened defensive trap pulls the active hotzone directly
+              into our overlapping fields of fire. Uncoordinated hotzone chasers
+              and teams without forward spawn support bleed tickets trying to
+              crack a prepared FOBBITS fortress.
+            </p>
+
+            <ul class="doctrine-checklist">
+              <li>
+                <span class="check-num">01</span>
+                <div>
+                  <strong>Instant 4-Wall Enclosure:</strong> One squad deploys
+                  the FOB and immediately splits into 4 buddy pairs. Each pair
+                  assigned to a cardinal sector (North, East, South, West) to
+                  seal the perimeter ASAP.
+                </div>
+              </li>
+              <li>
+                <span class="check-num">02</span>
+                <div>
+                  <strong>Hardened Core &amp; Air Defense:</strong> Box in the
+                  FOB command module if exposed, then establish anti-air (Talon
+                  SAM / CIWS) and base defensive emplacements before pushing
+                  out.
+                </div>
+              </li>
+              <li>
+                <span class="check-num">03</span>
+                <div>
+                  <strong>20-Point APC Coverage:</strong> Once the FOB reaches
+                  the <strong>20-point mark</strong>, at least one buddy pair
+                  immediately constructs dedicated
+                  <strong>APC coverage</strong> if not already established.
+                </div>
+              </li>
+              <li>
+                <span class="check-num">04</span>
+                <div>
+                  <strong>Sector Security:</strong> While one member of each
+                  buddy pair hammers and places defenses, the second PAX stays
+                  alert, maintaining strict sector security over the exact wall
+                  they built.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Column: Visual 4-Wall Buddy Pair FOB Deployment Schematic -->
+          <div class="fob-schematic-card">
+            <div class="schematic-header">
+              <span class="badge-code">SOP // FOB SQUAD</span>
+              <span class="schematic-sub"
+                >1 SQUAD (8 PAX + SL) SECTOR ASSIGNMENT</span
+              >
+            </div>
+
+            <div class="fob-diagram">
+              <!-- North Pair -->
+              <div class="sector-node north">
+                <span class="sector-title"
+                  >FRONT WALL = BUDDY ALPHA-1 (2 PAX)</span
+                >
+                <span class="sector-detail"
+                  >1× Hammer / Bremer walls • 1× Sector Security</span
+                >
+              </div>
+
+              <div class="diagram-middle-row">
+                <!-- West Pair -->
+                <div class="sector-node west">
+                  <span class="sector-title">SIDE = B-2</span>
+                  <span class="sector-detail">Wall + Security</span>
+                </div>
+
+                <!-- Center FOB Core -->
+                <div class="fob-core-box">
+                  <span class="core-tag">SQUAD LEADER</span>
+                  <strong>FOB MODULE</strong>
+                  <span class="core-sl">Command &amp; 20-Pt APC Call</span>
+                </div>
+
+                <!-- East Pair -->
+                <div class="sector-node east">
+                  <span class="sector-title">SIDE = A-2</span>
+                  <span class="sector-detail">Wall + Security</span>
+                </div>
+              </div>
+
+              <!-- South Pair -->
+              <div class="sector-node south">
+                <span class="sector-title"
+                  >BACK WALL = BUDDY BRAVO-1 (2 PAX)</span
+                >
+                <span class="sector-detail"
+                  >1× Hammer / Gates & DZ • 1× Sector Security</span
+                >
+              </div>
+            </div>
+
+            <div class="schematic-footer">
+              <div class="milestone-pill">
+                <span class="dot-gold"></span>
+                <span
+                  ><strong>AT 20 POINTS:</strong> Min. 1 Buddy Pair pivots to
+                  construct <strong>APC coverage</strong> and manage the
+                  arrival.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platoon Roles Section -->
+      <section id="roles" class="section-block">
+        <div class="section-heading">
+          <span class="section-tag">// DEPLOYMENT SPECIALTIES</span>
+          <h2>FOBBITS Platoon Roles</h2>
+          <p>
+            Every $10,000 starting loadout counts. Pick your specialty and keep
+            our Forward Operating Bases running.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="tactical-card">
+            <div class="card-top">
+              <span class="card-code">01 // FOB</span>
+              <h3>Combat Engineers</h3>
+            </div>
+            <p>
+              Deploy FOB Computers, raise sandbag perimeters, mount heavy
+              defenses, and establish stealth mortar or AA nests to lock down
+              the Control Zone.
+            </p>
+          </article>
+
+          <article class="tactical-card">
+            <div class="card-top">
+              <span class="card-code">02 // ATC</span>
+              <h3>Air Combat & Lift</h3>
+            </div>
+            <p>
+              Keep frontline FOBs supplied with rapid helicopter airlifts from
+              HQ while flying combat sorties to clear enemy threats and protect
+              friendly airspace.
+            </p>
+          </article>
+
+          <article class="tactical-card">
+            <div class="card-top">
+              <span class="card-code">03 // MECH</span>
+              <h3>Mechanized & Logistics</h3>
+            </div>
+            <p>
+              Break enemy defenses with tanks, howitzers, and mechanized
+              infantry while running nonstop Ural supply runs from HQ to forward
+              FOBs.
+            </p>
+          </article>
+
+          <article class="tactical-card">
+            <div class="card-top">
+              <span class="card-code">04 // GHOSTS</span>
+              <h3>Recon & Rebels</h3>
+            </div>
+            <p>
+              Combine lethal long-range sniping and battlefield spotting with
+              relentless close-quarters infantry pushes to break through enemy
+              lines.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- FOB Logistics Breakdown -->
+      <section id="logistics" class="section-block">
+        <div class="section-heading">
+          <span class="section-tag">// SUPPLY CHAIN</span>
+          <h2>The 4 Pillars of a FOB</h2>
+          <p>
+            A Forward Operating Base is only as strong as its supply pallets.
+            Our logi runners keep all four meters stocked.
+          </p>
+        </div>
+
+        <div class="supply-grid">
+          <div class="supply-box">
+            <h4>Building Supplies</h4>
+            <p>
+              Fuels hammers for walls, bunkers, watchtowers, and defensive
+              fortifications.
+            </p>
+          </div>
+          <div class="supply-box">
+            <h4>Ammo Supplies</h4>
+            <p>
+              Keeps infantry resupplied and feeds mortar pits and anti-air
+              emplacements.
+            </p>
+          </div>
+          <div class="supply-box">
+            <h4>Fuel Supplies</h4>
+            <p>
+              Refuels transport trucks, armored vehicles, and helicopters near
+              the front.
+            </p>
+          </div>
+          <div class="supply-box">
+            <h4>Mechanical Supplies</h4>
+            <p>
+              Equips engineers with wrenches to repair battle-damaged armor and
+              rotors.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action Banner -->
+      <section class="cta-status-row" id="status">
+        <div class="cta-banner">
+          <h2>Ready to Drop In?</h2>
+          <p>
+            Whether you're a seasoned heli pilot, a dedicated base builder, or a
+            ghost on the frontline, there's a spot for you in FOBBITS.
+          </p>
+          <a
+            href="https://discord.gg/ZQ5YGW9rnZ"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="discord-btn"
+          >
+            <svg
+              class="discord-icon"
+              viewBox="0 0 127.14 96.36"
+              aria-hidden="true"
+            >
+              <path
+                d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"
+              />
+            </svg>
+            Rally on Discord
+          </a>
+        </div>
+
+        <div class="status-widget-card">
+          <h2>// System status</h2>
+          <a
+            href="https://status.bot-hosting.net/monitor/fobbits-backend"
+            target="_blank"
+          >
+            <img
+              src="https://status.bot-hosting.net/pub-api/og/monitor/fobbits-backend.png"
+              alt="de1 monitor status"
+              width="440"
+            />
+          </a>
+        </div>
+      </section>
     </main>
 
-    <footer>&copy; 2026 FOBBITS &bull; WARDOGS</footer>
+    <footer class="site-footer">
+      <p>
+        &copy; 2026 FOBBITS &bull; WARDOGS PLATOON &bull; "YOUR RESPAWN IS OUR
+        MISSION"
+      </p>
+    </footer>
   </body>
 </html>

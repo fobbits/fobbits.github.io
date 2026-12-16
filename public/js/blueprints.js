@@ -10,7 +10,7 @@ import { BUILD_ITEMS } from "./items.js";
 const GITHUB_REPO = "fobbits/blueprints";
 const GITHUB_BRANCH = "main";
 const PLANNER_PAGE = "tool.html";
-const ITEMS_PER_PAGE = 2;
+const ITEMS_PER_PAGE = 4;
 let currentPage = 1;
 
 const GH_API = ["https://", "api.", "github.", "com"].join("");

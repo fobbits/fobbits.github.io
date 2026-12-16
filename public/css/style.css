@@ -21,6 +21,10 @@
   scrollbar-color: var(--olive-primary) var(--bg-dark);
 }
 
+html {
+  scroll-padding-top: 140px;
+}
+
 /* Custom Tactical Scrollbars (Chrome, Edge, Safari) */
 ::-webkit-scrollbar {
   width: 8px;
@@ -358,6 +362,7 @@ footer:not(.site-footer) {
   align-items: center;
   gap: 12px;
   text-decoration: none;
+  margin-left: -3px;
 }
 
 .brand img {
@@ -383,7 +388,7 @@ footer:not(.site-footer) {
 }
 
 .brand-sub {
-  font-size: 0.68rem;
+  font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 1.5px;
   color: var(--text-muted);
@@ -616,6 +621,414 @@ footer:not(.site-footer) {
 }
 
 /* Section Blocks */
+/* ==========================================================================
+   DOCTRINE SECTION — Command Hierarchy & 4-Sector FOB Deployment Visuals
+   ========================================================================== */
+.doctrine-section {
+  margin-bottom: 85px;
+}
+
+.section-header {
+  margin-bottom: 36px;
+}
+
+.section-tag {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--gold-accent);
+  margin-bottom: 8px;
+}
+
+.section-header h2 {
+  margin: 0 0 12px;
+  font-size: 2.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-light);
+}
+
+.section-lead {
+  margin: 0;
+  max-width: 780px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.section-lead strong {
+  color: var(--gold-accent);
+}
+
+.doctrine-block {
+  background: var(--card-bg);
+  border: 1px solid var(--olive-border);
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 28px;
+  backdrop-filter: blur(10px);
+}
+
+.block-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.block-label h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--text-light);
+  letter-spacing: 0.5px;
+}
+
+.badge-code {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(212, 167, 74, 0.14);
+  border: 1px solid rgba(212, 167, 74, 0.45);
+  color: var(--gold-accent);
+}
+
+.doctrine-intro {
+  margin: 0 0 26px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 860px;
+}
+
+/* 4-Tier Unit Hierarchy Cards */
+.hierarchy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.org-card {
+  background: rgba(15, 18, 13, 0.78);
+  border: 1px solid rgba(99, 112, 82, 0.45);
+  border-radius: 10px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.org-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-accent);
+}
+
+.org-card.highlight-card {
+  border-color: rgba(212, 167, 74, 0.6);
+  background: linear-gradient(
+    180deg,
+    rgba(212, 167, 74, 0.08),
+    rgba(15, 18, 13, 0.85)
+  );
+}
+
+.org-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.org-pax {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gold-accent);
+  letter-spacing: 0.5px;
+}
+
+.org-tier {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.org-card h4 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--text-light);
+}
+
+.org-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 13px 10px;
+  margin: 4px 0;
+  background: rgba(24, 30, 21, 0.85);
+  border: 1px dashed rgba(99, 112, 82, 0.5);
+  border-radius: 6px;
+  min-height: 46px;
+}
+
+.pax-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #8aa876;
+  border: 1px solid #cfe0c3;
+  display: inline-block;
+}
+
+.pax-dot.ftl {
+  background: #c88a36;
+  border-color: #f7dfb8;
+  box-shadow: 0 0 6px rgba(200, 138, 54, 0.55);
+}
+.pax-dot.lead {
+  width: 13px;
+  height: 13px;
+  background: var(--gold-accent);
+  border: 1px solid #fff2cc;
+  box-shadow: 0 0 10px rgba(212, 167, 74, 0.75);
+}
+
+.pax-dot.cmd {
+  width: 13px;
+  height: 13px;
+  background: #f3c76f;
+  border: 2px solid #fff2cc;
+  box-shadow: 0 0 10px rgba(252, 203, 105, 0.75);
+}
+
+.pax-link {
+  width: 18px;
+  height: 2px;
+  background: rgba(212, 167, 74, 0.6);
+}
+
+.pax-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pax-divider {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--gold-accent);
+}
+
+.pax-squad-pill {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: rgba(138, 168, 118, 0.2);
+  border: 1px solid rgba(138, 168, 118, 0.5);
+  color: var(--text-light);
+}
+
+.org-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.org-card p strong {
+  color: var(--text-light);
+}
+
+/* Bottom Split: Gameplay Doctrine + 4-Sector FOB Diagram */
+.doctrine-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.doctrine-prose-card,
+.fob-schematic-card {
+  background: var(--card-bg);
+  border: 1px solid var(--olive-border);
+  border-radius: 12px;
+  padding: 32px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+}
+
+.doctrine-prose-card p {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.doctrine-prose-card p strong {
+  color: var(--text-light);
+}
+
+.doctrine-checklist {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.doctrine-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: rgba(15, 18, 13, 0.72);
+  border: 1px solid rgba(99, 112, 82, 0.4);
+  border-radius: 8px;
+  padding: 15px 18px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.doctrine-checklist li strong {
+  color: var(--gold-accent);
+}
+
+.check-num {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #141811;
+  background: var(--gold-accent);
+  border-radius: 4px;
+  padding: 3px 7px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* 4-Sector FOB Enclosure Visual Diagram */
+.schematic-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.schematic-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.fob-diagram {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  background: radial-gradient(
+    circle at center,
+    rgba(111, 135, 92, 0.14),
+    rgba(15, 18, 13, 0.9)
+  );
+  border: 1px solid rgba(99, 112, 82, 0.5);
+  border-radius: 10px;
+  padding: 26px 20px;
+}
+
+.diagram-middle-row {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.sector-node {
+  background: rgba(24, 30, 21, 0.95);
+  border: 1px solid var(--olive-border);
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sector-node.north,
+.sector-node.south {
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.sector-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: var(--text-light);
+}
+
+.sector-detail {
+  font-size: 0.72rem;
+  color: #9fb58e;
+}
+
+.fob-core-box {
+  background: rgba(212, 167, 74, 0.12);
+  border: 2px solid var(--gold-accent);
+  border-radius: 10px;
+  padding: 18px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 0 22px rgba(212, 167, 74, 0.18);
+}
+
+.core-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--gold-accent);
+}
+
+.fob-core-box strong {
+  font-size: 0.92rem;
+  color: var(--text-light);
+}
+
+.core-sl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.schematic-footer {
+  margin-top: 18px;
+}
+
+.milestone-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(212, 167, 74, 0.1);
+  border: 1px solid rgba(212, 167, 74, 0.45);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
 .section-block {
   margin-bottom: 85px;
 }
@@ -745,6 +1158,48 @@ footer:not(.site-footer) {
   max-width: 560px;
   margin: 0 auto 28px;
   line-height: 1.6;
+}
+.cta-status-row {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.cta-status-row .cta-banner {
+  flex: 0 1 60%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-widget-card {
+  flex: 1 1 40%;
+  min-width: 440px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.status-widget-card h2 {
+  font-size: 1rem;
+  color: var(--gold-accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 980px) {
+  .cta-status-row {
+    flex-direction: column;
+  }
+  .cta-status-row .cta-banner,
+  .status-widget-card {
+    flex: 1 1 100%;
+    width: 100%;
+  }
 }
 
 /* Footer */

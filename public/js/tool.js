@@ -1843,11 +1843,7 @@ async function exportBlueprintJSON(meta = {}) {
   URL.revokeObjectURL(url);
 
   const label = meta.name ? `"${meta.name}"` : "Blueprint";
-  showNotice(
-    `${label} (v${appVersion}) exported as JSON file.`,
-    "Plan Saved",
-    false,
-  );
+  showNotice(`${label} exported as JSON file.`, "Plan Saved", false);
   return payload;
 }
 
